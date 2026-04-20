@@ -1,0 +1,271 @@
+{
+  "disease": "heart",
+  "version": "3.0_enhanced",
+  "best_ml_model": "gb",
+  "ml_accuracies": {
+    "xgb": 0.8629629629629629,
+    "rf": 0.8555555555555555,
+    "svm": 0.8,
+    "lr": 0.8185185185185185,
+    "gb": 0.8777777777777778,
+    "lgbm": 0.8555555555555555
+  },
+  "ml_detailed": {
+    "xgb": {
+      "val_accuracy": 0.8444,
+      "val_f1": 0.9114,
+      "val_precision": 0.8926,
+      "val_recall": 0.931,
+      "val_auc": 0.8615,
+      "test_accuracy": 0.863,
+      "test_f1": 0.9221,
+      "test_precision": 0.9012,
+      "test_recall": 0.944,
+      "test_auc": 0.8512,
+      "confusion_matrix": [
+        [
+          14,
+          24
+        ],
+        [
+          13,
+          219
+        ]
+      ],
+      "class_report": "              precision    recall  f1-score   support\n\n           0       0.52      0.37      0.43        38\n           1       0.90      0.94      0.92       232\n\n    accuracy                           0.86       270\n   macro avg       0.71      0.66      0.68       270\nweighted avg       0.85      0.86      0.85       270\n",
+      "train_time_sec": 0.13
+    },
+    "rf": {
+      "val_accuracy": 0.8741,
+      "val_f1": 0.9298,
+      "val_precision": 0.8929,
+      "val_recall": 0.9698,
+      "val_auc": 0.8561,
+      "test_accuracy": 0.8556,
+      "test_f1": 0.9196,
+      "test_precision": 0.8814,
+      "test_recall": 0.9612,
+      "test_auc": 0.8314,
+      "confusion_matrix": [
+        [
+          8,
+          30
+        ],
+        [
+          9,
+          223
+        ]
+      ],
+      "class_report": "              precision    recall  f1-score   support\n\n           0       0.47      0.21      0.29        38\n           1       0.88      0.96      0.92       232\n\n    accuracy                           0.86       270\n   macro avg       0.68      0.59      0.61       270\nweighted avg       0.82      0.86      0.83       270\n",
+      "train_time_sec": 0.37
+    },
+    "svm": {
+      "val_accuracy": 0.8,
+      "val_f1": 0.8726,
+      "val_precision": 0.9635,
+      "val_recall": 0.7974,
+      "val_auc": 0.8818,
+      "test_accuracy": 0.8,
+      "test_f1": 0.875,
+      "test_precision": 0.945,
+      "test_recall": 0.8147,
+      "test_auc": 0.8656,
+      "confusion_matrix": [
+        [
+          27,
+          11
+        ],
+        [
+          43,
+          189
+        ]
+      ],
+      "class_report": "              precision    recall  f1-score   support\n\n           0       0.39      0.71      0.50        38\n           1       0.94      0.81      0.88       232\n\n    accuracy                           0.80       270\n   macro avg       0.67      0.76      0.69       270\nweighted avg       0.87      0.80      0.82       270\n",
+      "train_time_sec": 0.34
+    },
+    "lr": {
+      "val_accuracy": 0.8037,
+      "val_f1": 0.8759,
+      "val_precision": 0.959,
+      "val_recall": 0.806,
+      "val_auc": 0.8924,
+      "test_accuracy": 0.8185,
+      "test_f1": 0.8863,
+      "test_precision": 0.9598,
+      "test_recall": 0.8233,
+      "test_auc": 0.8846,
+      "confusion_matrix": [
+        [
+          30,
+          8
+        ],
+        [
+          41,
+          191
+        ]
+      ],
+      "class_report": "              precision    recall  f1-score   support\n\n           0       0.42      0.79      0.55        38\n           1       0.96      0.82      0.89       232\n\n    accuracy                           0.82       270\n   macro avg       0.69      0.81      0.72       270\nweighted avg       0.88      0.82      0.84       270\n",
+      "train_time_sec": 0.02
+    },
+    "gb": {
+      "val_accuracy": 0.8704,
+      "val_f1": 0.9272,
+      "val_precision": 0.8956,
+      "val_recall": 0.9612,
+      "val_auc": 0.855,
+      "test_accuracy": 0.8778,
+      "test_f1": 0.932,
+      "test_precision": 0.8933,
+      "test_recall": 0.9741,
+      "test_auc": 0.8852,
+      "confusion_matrix": [
+        [
+          11,
+          27
+        ],
+        [
+          6,
+          226
+        ]
+      ],
+      "class_report": "              precision    recall  f1-score   support\n\n           0       0.65      0.29      0.40        38\n           1       0.89      0.97      0.93       232\n\n    accuracy                           0.88       270\n   macro avg       0.77      0.63      0.67       270\nweighted avg       0.86      0.88      0.86       270\n",
+      "train_time_sec": 0.59
+    },
+    "lgbm": {
+      "val_accuracy": 0.8741,
+      "val_f1": 0.9267,
+      "val_precision": 0.9267,
+      "val_recall": 0.9267,
+      "val_auc": 0.8546,
+      "test_accuracy": 0.8556,
+      "test_f1": 0.9161,
+      "test_precision": 0.9142,
+      "test_recall": 0.9181,
+      "test_auc": 0.8405,
+      "confusion_matrix": [
+        [
+          18,
+          20
+        ],
+        [
+          19,
+          213
+        ]
+      ],
+      "class_report": "              precision    recall  f1-score   support\n\n           0       0.49      0.47      0.48        38\n           1       0.91      0.92      0.92       232\n\n    accuracy                           0.86       270\n   macro avg       0.70      0.70      0.70       270\nweighted avg       0.85      0.86      0.85       270\n",
+      "train_time_sec": 0.32
+    }
+  },
+  "ml_best_params": {},
+  "ann_accuracy": 0.8852,
+  "ann_f1": 0.9366,
+  "ann_metrics": {
+    "accuracy": 0.8851851851851852,
+    "f1": 0.9366053169734151,
+    "precision": 0.8910505836575876,
+    "recall": 0.9870689655172413,
+    "confusion_matrix": [
+      [
+        10,
+        28
+      ],
+      [
+        3,
+        229
+      ]
+    ],
+    "auc_roc": 0.8858892921960072
+  },
+  "ensemble_weights": {
+    "xgb": 0.14285714285714288,
+    "rf": 0.14285714285714288,
+    "svm": 0.14285714285714288,
+    "lr": 0.14285714285714288,
+    "gb": 0.14285714285714288,
+    "lgbm": 0.14285714285714288,
+    "dl": 0.14285714285714288
+  },
+  "ensemble_threshold": 0.22000000000000003,
+  "ensemble_results": {
+    "individual_models": {
+      "xgb": {
+        "accuracy": 0.8629629629629629,
+        "f1": 0.9221052631578948,
+        "precision": 0.9012345679012346,
+        "recall": 0.9439655172413793
+      },
+      "rf": {
+        "accuracy": 0.8555555555555555,
+        "f1": 0.9195876288659793,
+        "precision": 0.8814229249011858,
+        "recall": 0.9612068965517241
+      },
+      "svm": {
+        "accuracy": 0.8740740740740741,
+        "f1": 0.930327868852459,
+        "precision": 0.88671875,
+        "recall": 0.978448275862069
+      },
+      "lr": {
+        "accuracy": 0.8185185185185185,
+        "f1": 0.8863109048723898,
+        "precision": 0.9597989949748744,
+        "recall": 0.8232758620689655
+      },
+      "gb": {
+        "accuracy": 0.8777777777777778,
+        "f1": 0.931958762886598,
+        "precision": 0.8932806324110671,
+        "recall": 0.9741379310344828
+      },
+      "lgbm": {
+        "accuracy": 0.8555555555555555,
+        "f1": 0.9161290322580645,
+        "precision": 0.9141630901287554,
+        "recall": 0.9181034482758621
+      },
+      "dl": {
+        "accuracy": 0.8851851851851852,
+        "f1": 0.9366053169734151,
+        "precision": 0.8910505836575876,
+        "recall": 0.9870689655172413
+      }
+    },
+    "ensemble": {
+      "accuracy": 0.8740740740740741,
+      "f1": 0.9314516129032258,
+      "precision": 0.875,
+      "recall": 0.9956896551724138,
+      "auc": 0.8846415607985482,
+      "confusion_matrix": [
+        [
+          5,
+          33
+        ],
+        [
+          1,
+          231
+        ]
+      ]
+    },
+    "ensemble_stacking": {
+      "accuracy": 0.8407407407407408,
+      "f1": 0.9024943310657596,
+      "precision": 0.9521531100478469,
+      "recall": 0.8577586206896551
+    }
+  },
+  "features_expected": 18,
+  "training_samples": 1260,
+  "validation_samples": 270,
+  "test_samples": 270,
+  "training_time_sec": 26.1,
+  "pipeline": {
+    "preprocessing": "DataPipeline (RobustScaler, Winsorization, feature engineering)",
+    "ml_models": "MachineLearningModelsEnhanced (RandomizedSearchCV, CalibratedClassifierCV)",
+    "dl_model": "DeepLearningModelEnhanced (256-128-64-32, calibrated)",
+    "ensemble": "EnsembleOptimizer (Bayesian weights, meta-learner, threshold optimization)",
+    "evaluation": "EvaluationMetrics (5-fold CV, SHAP, per-class metrics)"
+  },
+  "ensemble_strategy": "bayesian_weighted_voting_with_stacking"
+}

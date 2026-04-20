@@ -43,7 +43,7 @@ def train_disease(disease_name, dataset_path, target_col, tune_hyperparams=True)
     # ═══════════════════════════════════════════════
     # 1. PREPROCESSING (with train/val/test split)
     # ═══════════════════════════════════════════════
-    print("\n── Step 1: Data Preprocessing ──")
+    print("\n-- Step 1: Data Preprocessing --")
     pipeline = DataPipeline()
 
     result = pipeline.load_and_preprocess(dataset_path, target_col=target_col)
@@ -57,7 +57,7 @@ def train_disease(disease_name, dataset_path, target_col, tune_hyperparams=True)
     # ═══════════════════════════════════════════════
     # 2. ENHANCED ML MODELS
     # ═══════════════════════════════════════════════
-    print("\n── Step 2: Enhanced ML Models ──")
+    print("\n-- Step 2: Enhanced ML Models --")
     ml = MachineLearningModelsEnhanced(
         prefix=disease_name,
         tune_hyperparams=tune_hyperparams
@@ -70,7 +70,7 @@ def train_disease(disease_name, dataset_path, target_col, tune_hyperparams=True)
     # ═══════════════════════════════════════════════
     # 3. ENHANCED DEEP LEARNING (ANN)
     # ═══════════════════════════════════════════════
-    print("\n── Step 3: Enhanced Deep Learning (ANN) ──")
+    print("\n-- Step 3: Enhanced Deep Learning (ANN) --")
     dl = DeepLearningModelEnhanced(model_name=f'{disease_name}_ann_enhanced.pkl')
     dl.train(X_train, y_train, X_val=X_val, y_val=y_val)
 
@@ -84,14 +84,14 @@ def train_disease(disease_name, dataset_path, target_col, tune_hyperparams=True)
     # ═══════════════════════════════════════════════
     # 4. ENSEMBLE OPTIMIZATION
     # ═══════════════════════════════════════════════
-    print("\n── Step 4: Ensemble Optimization ──")
+    print("\n-- Step 4: Ensemble Optimization --")
     ensemble = EnsembleOptimizer(prefix=disease_name)
     ensemble.train(X_train, y_train, X_val, y_val, X_test, y_test)
 
     # ═══════════════════════════════════════════════
     # 5. COMPREHENSIVE EVALUATION
     # ═══════════════════════════════════════════════
-    print("\n── Step 5: Comprehensive Evaluation ──")
+    print("\n-- Step 5: Comprehensive Evaluation --")
     evaluator = EvaluationMetrics()
 
     # Evaluate best ML model
@@ -154,27 +154,34 @@ def train_disease(disease_name, dataset_path, target_col, tune_hyperparams=True)
 
 def main():
     base_dir = os.path.join(os.path.dirname(__file__), '..')
+    datasets_dir = os.path.join(base_dir, 'datasets')
 
     datasets = {
         "diabetes": {
-            "path": os.path.join(base_dir, 'datasets', 'diabetes.csv'),
+            "path": os.path.join(datasets_dir, 'diabetes.csv'),
             "target": "Outcome"
         },
-        # Add more datasets as available:
-        # "heart": {"path": ..., "target": "target"},
-        # "mental": {"path": ..., "target": "outcome"},
+        "heart": {
+            "path": os.path.join(datasets_dir, 'heart.csv'),
+            "target": "Outcome"
+        },
+        "mental": {
+            "path": os.path.join(datasets_dir, 'mental.csv'),
+            "target": "Outcome"
+        },
     }
 
-    print("╔══════════════════════════════════════════════════╗")
-    print("║  AI Healthcare Training Pipeline v3.0 ENHANCED  ║")
-    print("║  ─ RandomizedSearchCV + Bayesian Ensemble       ║")
-    print("║  ─ Probability Calibration + SHAP               ║")
-    print("║  ─ Train/Val/Test Split + Threshold Tuning      ║")
-    print("╚══════════════════════════════════════════════════╝")
+    print("====================================================")
+    print("  AI Healthcare Training Pipeline v3.0 ENHANCED")
+    print("  - RandomizedSearchCV + Bayesian Ensemble")
+    print("  - Probability Calibration + SHAP")
+    print("  - Train/Val/Test Split + Threshold Tuning")
+    print("====================================================")
 
     all_results = {}
     for name, config in datasets.items():
-        result = train_disease(name, config["path"], config["target"])
+        # Keep multi-disease training practical for local machines.
+        result = train_disease(name, config["path"], config["target"], tune_hyperparams=False)
         if result:
             all_results[name] = result
 

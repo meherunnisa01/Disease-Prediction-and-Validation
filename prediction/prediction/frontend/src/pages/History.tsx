@@ -80,10 +80,11 @@ const History: React.FC = () => {
                 {isAdmin && <th className="px-5 py-4">Doctor ID</th>}
                 <th className="px-5 py-4">Date</th>
                 <th className="px-5 py-4">Disease</th>
-                <th className="px-5 py-4">Glucose</th>
-                <th className="px-5 py-4">BP</th>
                 <th className="px-5 py-4">Confidence</th>
                 <th className="px-5 py-4">Risk</th>
+                <th className="px-5 py-4">Status</th>
+                <th className="px-5 py-4">Follow-up</th>
+                <th className="px-5 py-4">Doctor Notes</th>
               </tr>
             </thead>
             <tbody>
@@ -98,17 +99,22 @@ const History: React.FC = () => {
                         {record.disease || 'diabetes'}
                       </span>
                     </td>
-                    <td className="px-5 py-4 text-text-primary">{record.glucose}</td>
-                    <td className="px-5 py-4 text-text-primary">{record.bloodPressure}</td>
                     <td className="px-5 py-4">
                       <span className="font-semibold text-text-primary">{(record.confidence * 100).toFixed(1)}%</span>
                     </td>
                     <td className="px-5 py-4">{riskBadge(record.risk)}</td>
+                    <td className="px-5 py-4 text-text-secondary capitalize">{record.status || '-'}</td>
+                    <td className="px-5 py-4 text-text-secondary">
+                      {record.followupDate ? new Date(record.followupDate).toLocaleDateString() : '-'}
+                    </td>
+                    <td className="px-5 py-4 text-text-secondary max-w-[260px] truncate" title={record.notes || ''}>
+                      {record.notes || '-'}
+                    </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan={isAdmin ? 8 : 7} className="px-6 py-14 text-center">
+                  <td colSpan={isAdmin ? 9 : 8} className="px-6 py-14 text-center">
                     <p className="text-text-secondary text-sm font-medium">No matching records found.</p>
                     <p className="text-text-muted text-xs mt-1">Adjust your filters or run a new diagnosis.</p>
                   </td>

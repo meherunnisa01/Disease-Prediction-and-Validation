@@ -302,7 +302,7 @@ class MachineLearningModelsEnhanced:
                 self.best_model_name = name
 
         # --- Calibrate best model for more reliable probabilities ---
-        print(f"\n  ★ Best ML Model: {best_model_name.upper()} (Test F1: {best_test_f1:.4f})")
+        print(f"\n  Best ML Model: {best_model_name.upper()} (Test F1: {best_test_f1:.4f})")
         print(f"  Calibrating best model probabilities...")
         try:
             calibrated = CalibratedClassifierCV(self.best_model, method='isotonic', cv=3)

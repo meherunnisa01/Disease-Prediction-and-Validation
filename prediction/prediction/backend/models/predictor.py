@@ -222,33 +222,70 @@ class MultiModelPredictor:
                             fname, raw_features, imp_pct
                         )
 
-        # 3. Clinical threshold analysis
-        glucose = raw_features[1]
-        bmi = raw_features[5]
-        bp = raw_features[2]
-        age = raw_features[7]
-        insulin = raw_features[4]
+        # 3. Disease-specific clinical threshold analysis
+        if self.prefix == "heart":
+            age = raw_features[0]
+            resting_bp = raw_features[3]
+            cholesterol = raw_features[4]
+            max_hr = raw_features[6]
+            angina = raw_features[7]
 
-        if glucose > 140:
-            reasons["Glucose"] = f"Elevated at {glucose} mg/dL — strong diabetic indicator"
-        elif glucose > 100:
-            reasons["Glucose"] = f"Pre-diabetic range at {glucose} mg/dL"
+            if age > 55:
+                reasons["Age"] = f"Cardiac risk rises with age ({int(age)} years)"
+            if resting_bp > 140:
+                reasons["Resting BP"] = f"Elevated resting BP at {resting_bp:.1f} mmHg"
+            if cholesterol > 240:
+                reasons["Cholesterol"] = f"High cholesterol at {cholesterol:.1f} mg/dL"
+            if max_hr < 120:
+                reasons["Max HR"] = f"Lower exercise tolerance (max HR {max_hr:.1f})"
+            if angina >= 1:
+                reasons["Exercise Angina"] = "Exercise-induced angina present"
 
-        if bmi > 30:
-            reasons["BMI"] = f"Obese classification at {bmi} kg/m² — significant metabolic risk"
-        elif bmi > 25:
-            reasons["BMI"] = f"Overweight at {bmi} kg/m² — moderate risk factor"
+        elif self.prefix == "mental":
+            sleep_hours = raw_features[4]
+            stress_level = raw_features[5]
+            social_support = raw_features[6]
+            family_history = raw_features[2]
+            work_interfere = raw_features[3]
 
-        if bp > 140:
-            reasons["Blood Pressure"] = f"Hypertensive at {bp} mmHg — cardiovascular concern"
-        elif bp > 120:
-            reasons["Blood Pressure"] = f"Elevated at {bp} mmHg"
+            if stress_level >= 7:
+                reasons["Stress"] = f"High reported stress level ({stress_level:.1f}/10)"
+            if sleep_hours < 6:
+                reasons["Sleep"] = f"Reduced sleep duration ({sleep_hours:.1f} hours/night)"
+            if social_support <= 4:
+                reasons["Social Support"] = f"Low perceived support ({social_support:.1f}/10)"
+            if family_history >= 1:
+                reasons["Family History"] = "Family history contributes to baseline risk"
+            if work_interfere >= 2:
+                reasons["Work Interference"] = "Symptoms frequently interfere with work"
 
-        if age > 45:
-            reasons["Age"] = f"Age {int(age)} — elevated baseline risk for metabolic conditions"
+        else:
+            glucose = raw_features[1]
+            bmi = raw_features[5]
+            bp = raw_features[2]
+            age = raw_features[7]
+            insulin = raw_features[4]
 
-        if insulin > 166:
-            reasons["Insulin"] = f"Elevated at {insulin} μU/mL — possible insulin resistance"
+            if glucose > 140:
+                reasons["Glucose"] = f"Elevated at {glucose} mg/dL — strong diabetic indicator"
+            elif glucose > 100:
+                reasons["Glucose"] = f"Pre-diabetic range at {glucose} mg/dL"
+
+            if bmi > 30:
+                reasons["BMI"] = f"Obese classification at {bmi} kg/m² — significant metabolic risk"
+            elif bmi > 25:
+                reasons["BMI"] = f"Overweight at {bmi} kg/m² — moderate risk factor"
+
+            if bp > 140:
+                reasons["Blood Pressure"] = f"Hypertensive at {bp} mmHg — cardiovascular concern"
+            elif bp > 120:
+                reasons["Blood Pressure"] = f"Elevated at {bp} mmHg"
+
+            if age > 45:
+                reasons["Age"] = f"Age {int(age)} — elevated baseline risk for metabolic conditions"
+
+            if insulin > 166:
+                reasons["Insulin"] = f"Elevated at {insulin} μU/mL — possible insulin resistance"
 
         if not reasons:
             reasons["Assessment"] = "All features within generally normal clinical bounds."

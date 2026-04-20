@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import { predictAPI } from '../services/api';
 import { usePatientData } from '../hooks/usePatientData';
 
@@ -113,6 +114,8 @@ const slideVariants = {
 
 const Diagnosis: React.FC = () => {
   const { addRecord } = usePatientData();
+  const location = useLocation();
+  const doctorPatientData = location.state as { patient_id?: string; symptoms?: string[]; fromDoctor?: boolean } | null;
 
   const [activeTab, setActiveTab] = useState<'structured' | 'image' | 'voice'>('structured');
   const [currentStep, setCurrentStep] = useState(0);
@@ -123,6 +126,15 @@ const Diagnosis: React.FC = () => {
   const [result, setResult] = useState<any>(null);
   const [apiError, setApiError] = useState("");
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(null);
+
+  useEffect(() => {
+    if (doctorPatientData?.fromDoctor && doctorPatientData.symptoms?.length) {
+      setFeatures(prev => ({
+        ...prev,
+        prescription: doctorPatientData.symptoms?.join(', ') || prev.prescription
+      }));
+    }
+  }, [doctorPatientData]);
 
   // Voice Diagnosis mode state
   const [voiceDisease, setVoiceDisease] = useState('diabetes');
@@ -418,6 +430,20 @@ const Diagnosis: React.FC = () => {
         </button>
       </div>
 
+      {doctorPatientData?.patient_id && (
+        <div className="w-full max-w-3xl px-6 mb-6 bg-white/5 border border-white/10 rounded-3xl p-5 text-left text-sm text-white/80">
+          <p className="text-xs uppercase tracking-[0.3em] text-white/50 mb-2">Patient details from doctor portal</p>
+          <div className="space-y-2">
+            <div><span className="font-semibold text-white">Patient ID:</span> {doctorPatientData.patient_id}</div>
+            {doctorPatientData.symptoms?.length ? (
+              <div><span className="font-semibold text-white">Symptoms:</span> {doctorPatientData.symptoms.join(', ')}</div>
+            ) : null}
+          </div>
+          {doctorPatientData.fromDoctor && (
+            <p className="text-xs text-cyan-200/80 mt-4">You can continue reviewing disease details here and complete the diagnostic protocol for this patient.</p>
+          )}
+        </div>
+      )}
       <motion.div
         ref={containerRef}
         className="w-full max-w-3xl px-6 relative z-10 flex flex-col items-center justify-center"

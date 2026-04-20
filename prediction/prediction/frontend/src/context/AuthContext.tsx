@@ -34,7 +34,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   useEffect(() => {
     // Check local storage on initial mount
     const storedUser = localStorage.getItem('carepredict_user');
-    if (storedUser) {
+    const storedToken = localStorage.getItem('token');
+    if (storedUser && storedToken) {
       try {
         setUser(JSON.parse(storedUser));
       } catch (e) {
@@ -43,16 +44,18 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   }, []);
 
-  const login = (email: string, role: Role, name: string) => {
+  const login = (email: string, role: Role, name: string, token?: string) => {
     // Mock user login by generating deterministic ID from email for session
-    const newUser: User = { 
-      id: `usr_${btoa(email).substring(0, 10)}`, 
-      email, 
-      name, 
-      role 
+    const newUser: User = {
+      id: `usr_${btoa(email).substring(0, 10)}`,
+      email,
+      name,
+      role
     };
     setUser(newUser);
     localStorage.setItem('carepredict_user', JSON.stringify(newUser));
+    const authToken = token || `mock_jwt_${role}_${email}_${Date.now()}`;
+    localStorage.setItem('token', authToken);
   };
 
   const loginWithPassword = (email: string, password: string): { success: boolean; error?: string } => {
@@ -60,14 +63,17 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const demo = DEMO_ACCOUNTS[emailLower];
     if (demo) {
       if (demo.password === password) {
-        login(emailLower, demo.role, demo.name);
+        // Generate mock JWT token that backend can validate in demo mode
+        const mockToken = `mock_jwt_${demo.role}_${emailLower}_${Date.now()}`;
+        login(emailLower, demo.role, demo.name, mockToken);
         return { success: true };
       }
       return { success: false, error: 'Invalid password for demo account.' };
     }
     // For non-demo accounts, accept any password >= 6 chars (mock auth)
     if (password.length >= 6) {
-      login(emailLower, 'doctor', emailLower.split('@')[0]);
+      const mockToken = `mock_jwt_doctor_${emailLower}_${Date.now()}`;
+      login(emailLower, 'doctor', emailLower.split('@')[0], mockToken);
       return { success: true };
     }
     return { success: false, error: 'Password must be at least 6 characters.' };
@@ -76,6 +82,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const logout = () => {
     setUser(null);
     localStorage.removeItem('carepredict_user');
+    localStorage.removeItem('token');
+    setUser(null);
   };
 
   return (

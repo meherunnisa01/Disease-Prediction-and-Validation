@@ -1,6 +1,9 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, g
 from services.prediction_service import PredictionService
 from services.report_service import ReportService
+from api.middleware.auth import require_auth
+import uuid
+from datetime import datetime
 
 diagnosis_bp = Blueprint('diagnosis', __name__)
 
@@ -62,10 +65,37 @@ def predict():
             "mental_risk": result["risk"] if disease_context == "mental" else "Low"
         }
 
-        # Log to Database
+# Auto-save to records collection if doctor/submitting
         try:
             from utils.db import db_client
-            import datetime
+            import uuid, datetime
+            if db_client.db and g.get('user_id'):  # Authenticated doctor
+                if g.user_role == 'doctor':
+                    record = {
+                        'record_id': str(uuid.uuid4()),
+                        'patient_id': data.get("patient_id", "guest"),
+                        'doctor_id': g.user_id,
+                        'symptoms': data.get("symptoms", []),
+                        'prediction_result': {
+                            "risk": result["risk"],
+                            "confidence": result["confidence"],
+                            "disease": result["disease"],
+                            "explanation": result["explanation"]
+                        },
+                        'timestamp': datetime.datetime.utcnow(),
+                        'created_by': g.user_id,
+                        'role': g.user_role,
+                        'features': features,
+                        'prescription': prescription
+                    }
+                    db_client.db.records.insert_one(record)
+                    response_payload['record_id'] = record['record_id']
+        except Exception as db_e:
+            import logging
+            logging.warning(f"Auto-save failed (non-critical): {db_e}")
+
+        # Log to predictions collection (legacy)
+        try:
             if db_client.db is not None:
                 db_client.db.predictions.insert_one({
                     "patient_id": data.get("patient_id", "guest"),

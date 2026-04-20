@@ -1,0 +1,42 @@
+{
+  "patients": [],
+  "records": [
+    {
+      "record_id": "cdecd0e3-5e7b-405c-8d25-ea7bfd6fbadd",
+      "patient_id": "123",
+      "doctor_id": "usr_bWVoZXJAaG",
+      "doctor_name": "Dr. Meher",
+      "symptoms": [
+        "fever"
+      ],
+      "prediction_result": {
+        "risk": "Uncertain - Please consult doctor",
+        "confidence": 0.12226483113352815,
+        "disease": "diabetes",
+        "explanation": {
+          "BMI (Impact: 7.5%)": "Value: 1 kg/m\u00b2 (within range), model weight: 7.5%",
+          "Glucose (Impact: 7.300000190734863%)": "Value: 1 mg/dL (within range), model weight: 7.300000190734863%",
+          "Glucose_Age (Impact: 24.899999618530273%)": "Model importance: 24.899999618530273%",
+          "Glucose_BMI (Impact: 12.899999618530273%)": "Model importance: 12.899999618530273%",
+          "Insulin (Impact: 9.100000381469727%)": "Value: 1 \u03bcU/mL (within range), model weight: 9.100000381469727%",
+          "ensemble_weights": {
+            "dl": 0.14285714285714288,
+            "gb": 0.14285714285714288,
+            "lgbm": 0.14285714285714288,
+            "lr": 0.14285714285714288,
+            "rf": 0.14285714285714288,
+            "svm": 0.14285714285714288,
+            "xgb": 0.14285714285714288
+          },
+          "prediction_method": "ensemble_bayesian_weighted",
+          "threshold": 0.46000000000000024
+        }
+      },
+      "timestamp": {
+        "$date": "2026-04-20T17:01:55.559Z"
+      },
+      "created_by": "usr_bWVoZXJAaG",
+      "role": "doctor"
+    }
+  ]
+}
